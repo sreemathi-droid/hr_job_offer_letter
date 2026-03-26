@@ -1,0 +1,20 @@
+{
+    'name': 'Job Offer Letter',
+    'version': '16.0.1.0.0',
+    'author': 'Redruby Technologies',
+    'company': 'Redruby Technologies',
+    'website': 'https://www.redrubytechnologies.com',
+    'category': 'Human Resources',
+    'depends': ['hr_recruitment', 'mail', 'portal'],
+    'data': [
+        'data/mail_data.xml',
+        'views/he_application_view.xml',
+        'views/website_offer_views.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
+    'images': ['static/description/icon.png'],
+    'summary': 'Generate and manage job offer letters for applicants',
+    'description': 'This module helps HR teams generate, send, and manage job offer letters through recruitment workflow.',
+}

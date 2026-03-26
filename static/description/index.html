@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: auto; padding: 30px 20px; }
+        h1 { color: #017e84; font-size: 28px; margin-bottom: 5px; }
+        h2 { color: #017e84; font-size: 20px; border-bottom: 2px solid #017e84; padding-bottom: 6px; margin-top: 30px; }
+        h3 { color: #444; font-size: 16px; margin-bottom: 4px; }
+        .subtitle { color: #666; font-size: 15px; margin-bottom: 25px; }
+        .features-grid { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px; }
+        .feature-card {
+            background: #f5fafa;
+            border-left: 4px solid #017e84;
+            border-radius: 4px;
+            padding: 14px 18px;
+            flex: 1 1 38%;
+            min-width: 220px;
+        }
+        .feature-card h3 { margin: 0 0 6px; color: #017e84; }
+        .feature-card p { margin: 0; font-size: 13.5px; color: #555; }
+        .workflow-steps { counter-reset: step; margin-top: 15px; }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 16px;
+        }
+        .step-num {
+            background: #017e84;
+            color: white;
+            border-radius: 50%;
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .step-content h3 { margin: 0 0 4px; }
+        .step-content p { margin: 0; color: #555; font-size: 13.5px; }
+        .badge {
+            display: inline-block;
+            background: #e6f4f4;
+            color: #017e84;
+            border: 1px solid #b2dada;
+            border-radius: 12px;
+            padding: 3px 12px;
+            font-size: 12.5px;
+            margin: 3px 2px;
+        }
+        .highlight-box {
+            background: #f0f9f9;
+            border: 1px solid #b2dada;
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 15px 0;
+        }
+        ul { padding-left: 18px; color: #555; font-size: 14px; line-height: 1.8; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; color: #888; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Job Offer Letter</h1>
+    <p class="subtitle">Generate, send, and manage job offer letters directly from the recruitment workflow in Odoo 16.</p>
+
+    <div class="highlight-box">
+        <strong>What this module does:</strong> Extends <code>hr.applicant</code> to allow HR teams to send
+        offer letters (as PDF attachments) with a single click, track the candidate's response (Accepted / Rejected),
+        and automatically create portal accounts for accepted candidates.
+    </div>
+
+    <!-- Key Features -->
+    <h2>Key Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Send Offer Letter Button</h3>
+            <p>A "Send Job Offer" button on the applicant form opens a mail composer pre-loaded with the correct email template and PDF attachment.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Multiple Offer Letter Types</h3>
+            <p>Supports three offer letter types: <strong>Direct</strong>, <strong>ELCOT</strong>, and <strong>Election Commission</strong>, each with its own PDF report and email template.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Offer Status Tracking</h3>
+            <p>Tracks offer status (<em>Pending → Accepted / Rejected</em>) directly on the applicant record with a status bar and chatter log.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Portal User Auto-Creation</h3>
+            <p>When a candidate accepts the offer, a portal user account is automatically created (or updated) and login credentials are emailed to the candidate.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Automatic PDF Generation</h3>
+            <p>Offer letter PDFs are generated on-the-fly from QWeb reports and attached to the outgoing email automatically.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Email Templates Included</h3>
+            <p>Ready-to-use email templates for offer dispatch, offer acceptance (with login credentials), and offer rejection acknowledgement.</p>
+        </div>
+    </div>
+
+    <!-- Workflow -->
+    <h2>How It Works</h2>
+    <div class="workflow-steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <h3>Select Offer Letter Type</h3>
+                <p>On the applicant form, choose the offer letter type: Direct, ELCOT, or Election Commission.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <h3>Click "Send Job Offer"</h3>
+                <p>The system generates the PDF offer letter, attaches it to the email, and opens the mail composer.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <h3>Candidate Receives Email</h3>
+                <p>The candidate receives the offer letter via email with a "Click Here to Respond" button to accept or reject.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <h3>Response Tracked Automatically</h3>
+                <p>When the offer status changes to Accepted, a portal user is created, a registration record is created, and login credentials are sent automatically.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Details -->
+    <h2>Technical Details</h2>
+    <ul>
+        <li>Inherits <strong>hr.applicant</strong> — no new models created, non-intrusive integration</li>
+        <li>Depends on: <code>hr_recruitment</code>, <code>mail</code>, <code>portal</code></li>
+        <li>Compatible with <strong>Odoo 16.0</strong></li>
+        <li>License: <strong>LGPL-3</strong></li>
+        <li>PDF reports use Odoo's native QWeb reporting engine</li>
+        <li>Portal user password defaults to applicant's phone number (can be changed after login)</li>
+    </ul>
+
+    <!-- Offer Letter Types -->
+    <h2>Offer Letter Types Supported</h2>
+    <p>
+        <span class="badge">Direct Offer Letter</span>
+        <span class="badge">ELCOT Offer Letter</span>
+        <span class="badge">Election Commission Offer Letter</span>
+    </p>
+    <p style="color:#555; font-size:14px;">Each type has its own dedicated PDF report and email template, giving HR full flexibility to manage different hiring programs.</p>
+
+    <!-- Support -->
+    <h2>Support</h2>
+    <p style="color:#555; font-size:14px;">
+        For support, feature requests, or bug reports, please contact us via our website or email.<br/>
+        <strong>Author:</strong> Redruby Technologies<br/>
+        <strong>Website:</strong> <a href="https://www.redrubytechnologies.com" style="color:#017e84;">www.redrubytechnologies.com</a>
+    </p>
+
+    <div class="footer">
+        &copy; Redruby Technologies &mdash; Job Offer Letter for Odoo 16.0
+    </div>
+
+</div>
+</body>
+</html>

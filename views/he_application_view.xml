@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Applicant Form View Enhancements -->
+    <record id="hr_applicant_job_offer_button_view" model="ir.ui.view">
+        <field name="name">Hr Application form view</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add Offer Status in Header (Statusbar) -->
+            <xpath expr="//header" position="inside">
+                <field name="offer_status" widget="statusbar" 
+                       statusbar_visible="pending,accepted,rejected"
+                       options="{'clickable': '0'}"/>
+            </xpath>
+
+            <!-- Add Send Job Offer Button -->
+            <xpath expr="//button[@name='archive_applicant']" position="before">
+                <button name="action_quotation_send"
+                        string="Send Job Offer"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-envelope"
+                       />
+                
+                
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

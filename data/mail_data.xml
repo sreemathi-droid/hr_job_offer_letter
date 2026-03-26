@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Job Offer Email Template with PDF Attachment -->
+        <record id="email_template_applicant_job_offer" model="mail.template">
+            <field name="name">Applicant: Job Offer</field>
+            <field name="model_id" ref="hr_job_offer_letter.model_hr_applicant"/>
+            <field name="subject">Appointment Offer - {{ object.job_id.name }}</field>
+            <field name="email_from">{{ user.email_formatted or '' }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="email_cc">${','.join([p.email for p in object.cc_partner_ids]) if object.cc_partner_ids else ''}</field>
+
+
+            <field name="report_name">Offer_Letter_{{ object.name.replace(' ', '_') }}</field>
+            
+            <field name="body_html" type="html">
+                <table width="600" style="background:#fff; padding:20px; margin:auto; font-family:Arial;">
+                    <tr>
+                        <td style="font-size:14px;">
+                            <p><strong>Subject: Offer Letter</strong></p>
+                            <br/>
+                            <p>Dear <t t-out="object.partner_name or object.name or ''"/>,</p>
+                            <p>Greetings from <strong><t t-out="object.company_id.name or ''"/></strong>.</p>
+                            <p>
+                                Congratulations! You have been shortlisted and appointed for the position of
+                                <strong t-out="object.job_id.name"/> at
+                                <strong t-out="object.reporting_address or ''"/>. You are requested to attest 
+                                to the appointment order attached herewith and revert it back immediately to accept the offer.
+                            </p>
+                            <p>Please find the offer letter attached with this email.</p>
+
+                        
+
+
+
+                            <!-- ✅ CORRECTED BUTTONS WITH TOKEN -->
+                            <!-- <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/accept/#{object.id}?token=#{object.offer_token}"
+                                   style="background-color:#28a745; color:#ffffff; text-decoration:none;
+                                          padding:12px 25px; border-radius:5px; font-weight:bold;
+                                          font-size:14px; display:inline-block;">
+                                    Accept Offer
+                                </a>
+                            </p>
+
+                            <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/reject/#{object.id}?token=#{object.offer_token}"
+                                   style="background-color:#dc3545; color:#ffffff; text-decoration:none;
+                                          padding:12px 25px; border-radius:5px; font-weight:bold;
+                                          font-size:14px; display:inline-block;">
+                                    Reject Offer
+                                </a>
+                            </p> -->
+
+                            <!-- <p style="text-align:center; margin:30px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/review/#{object.id}?token=#{object.offer_token}"
+                                style="background-color:#007bff; color:#ffffff; text-decoration:none;
+                                        padding:14px 28px; border-radius:6px; font-weight:bold;
+                                        font-size:15px; display:inline-block;">
+                                    Click here to Respond the Offer
+                                </a>
+                            </p> -->
+
+                            <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/review/#{object.id}?token=#{object.offer_token}"
+                                style="background-color:#007bff; color:#ffffff; text-decoration:none;
+                                        padding:10px 20px; border-radius:5px; font-weight:600;
+                                        font-size:13px; display:inline-block;">
+                                    Click Here to Respond the Offer
+                                </a>
+                            </p>
+
+
+
+                            <!-- <p style="text-align:center; color:#666; font-size:13px; margin-top:15px;">
+                                <em>Note:</em> Once you accept the offer, you will receive your 
+                                <strong>login credentials</strong> by email. Please check your inbox and complete your 
+                                <strong>user registration</strong>.
+                            </p> -->
+
+                            <p>If you have any clarifications, feel free to contact us.</p>
+                            <br/>
+                            <p>Best regards,<br/><strong><t t-out="object.company_id.name or ''"/></strong></p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+
+        
+        <!-- 📩 ELCOT Offer Letter Email Template -->
+        <record id="email_template_applicant_job_offer_elcot" model="mail.template">
+            <field name="name">Applicant: Job Offer (ELCOT)</field>
+            <field name="model_id" ref="hr_job_offer_letter.model_hr_applicant"/>
+            <field name="subject">ELCOT Offer Letter - {{ object.job_id.name }}</field>
+            <field name="email_from">{{ user.email_formatted or '' }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="email_cc">${','.join([p.email for p in object.cc_partner_ids]) if object.cc_partner_ids else ''}</field>
+
+            <!-- 🔹 Attach ELCOT Offer Letter PDF -->
+            <field name="report_template" ref="api.report_job_offer_letter_elcot"/>
+            <field name="report_name">ELCOT_Offer_Letter_{{ object.name.replace(' ', '_') }}</field>
+
+            <field name="body_html" type="html">
+                <table width="600" style="background:#fff; padding:20px; margin:auto; font-family:Arial;">
+                    <tr>
+                        <td style="font-size:14px;">
+                            <p><strong>Subject: ELCOT Offer Letter</strong></p>
+                            <br/>
+                            <p>Dear <t t-out="object.partner_name or object.name or ''"/>,</p>
+                            <p>Greetings from <strong><t t-out="object.company_id.name or ''"/></strong>.</p>
+                            <p>
+                                Congratulations! You have been shortlisted for appointment under the 
+                                <strong>ELCOT Tender Program</strong> for the position of 
+                                <strong t-out="object.job_id.name"/> at 
+                                <strong t-out="object.reporting_address or ''"/>. Please review the attached offer letter.
+                            </p>
+                            <p>The offer letter is valid for a limited time. Kindly respond using the options below.</p>
+
+                            <!-- ✅ Action Buttons -->
+                            <!-- <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/accept/#{object.id}?token=#{object.offer_token}"
+                                style="background-color:#28a745; color:#ffffff; text-decoration:none;
+                                        padding:12px 25px; border-radius:5px; font-weight:bold;
+                                        font-size:14px; display:inline-block;">
+                                    Accept Offer
+                                </a>
+                            </p>
+
+                            <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/reject/#{object.id}?token=#{object.offer_token}"
+                                style="background-color:#dc3545; color:#ffffff; text-decoration:none;
+                                        padding:12px 25px; border-radius:5px; font-weight:bold;
+                                        font-size:14px; display:inline-block;">
+                                    Reject Offer
+                                </a>
+                            </p> -->
+
+                                 <p style="text-align:center; margin:20px 0;">
+                                        <a t-attf-href="#{object.get_base_url()}/jobs/offer/review/#{object.id}?token=#{object.offer_token}"
+                                        style="background-color:#007bff; color:#ffffff; text-decoration:none;
+                                                padding:10px 20px; border-radius:5px; font-weight:600;
+                                                font-size:13px; display:inline-block;">
+                                            Click Here to Respond the Offer
+                                        </a>
+                                    </p>
+
+
+                            <p style="color:#666; font-size:13px; text-align:center;">
+                                <em>Note:</em> Once you accept the offer, your login credentials will be emailed to you automatically.
+                            </p>
+
+                            <br/>
+                            <p>Warm regards,<br/><strong><t t-out="object.company_id.name or ''"/></strong></p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+
+
+
+
+        <!-- 📩 Election Commission Offer Letter Email Template -->
+
+        <record id="email_template_applicant_job_offer_election" model="mail.template">
+            <field name="name">Applicant: Job Offer (Election Commission)</field>
+            <field name="model_id" ref="hr_job_offer_letter.model_hr_applicant"/>
+            <field name="subject">Election Commission Offer Letter - {{ object.job_id.name }}</field>
+            <field name="email_from">{{ user.email_formatted or '' }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="email_cc">
+                ${','.join([p.email for p in object.cc_partner_ids]) if object.cc_partner_ids else ''}
+            </field>
+
+            <!-- 🔹 Attach Election Commission Offer Letter PDF -->
+            <field name="report_template" ref="api.report_job_offer_letter_election"/>
+            <field name="report_name">Election_Commission_Offer_Letter_{{ object.name.replace(' ', '_') }}</field>
+
+            <field name="body_html" type="html">
+                <table width="600" style="background:#fff; padding:20px; margin:auto; font-family:Arial;">
+                    <tr>
+                        <td style="font-size:14px;">
+
+                            <p><strong>Subject: Election Commission Offer Letter</strong></p>
+                            <br/>
+                            <p>Dear <t t-out="object.partner_name or object.name or ''"/>,</p>
+
+                            <p>Greetings from <strong><t t-out="object.company_id.name or ''"/></strong>.</p>
+
+                            <p>
+                                Congratulations! You have been selected for deployment under the 
+                                <strong>Election Commission Project</strong> in the role of 
+                                <strong t-out="object.job_id.name"/>.  
+                                Please refer to the attached official appointment letter for complete details.
+                            </p>
+
+                            <p>This offer requires your response. Please choose one of the options below:</p>
+
+                            <!-- Accept Offer -->
+                            <!-- <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/accept/#{object.id}?token=#{object.offer_token}"
+                                   style="background-color:#28a745; color:#ffffff; text-decoration:none;
+                                          padding:12px 25px; border-radius:5px; font-weight:bold;">
+                                    Accept Offer
+                                </a>
+                            </p>
+
+                            <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/reject/#{object.id}?token=#{object.offer_token}"
+                                   style="background-color:#dc3545; color:#ffffff; text-decoration:none;
+                                          padding:12px 25px; border-radius:5px; font-weight:bold;">
+                                    Reject Offer
+                                </a>
+                            </p> -->
+
+
+                            <p style="text-align:center; margin:20px 0;">
+                                <a t-attf-href="#{object.get_base_url()}/jobs/offer/review/#{object.id}?token=#{object.offer_token}"
+                                style="background-color:#007bff; color:#ffffff; text-decoration:none;
+                                        padding:10px 20px; border-radius:5px; font-weight:600;
+                                        font-size:13px; display:inline-block;">
+                                    Click Here to Respond the Offer
+                                </a>
+                            </p>
+
+
+                            <p style="text-align:center; color:#666; font-size:13px;">
+                                <em>Note:</em> Once you accept the offer, your login credentials will be emailed to you automatically
+                            </p>
+
+                            <br/>
+                            <p>Best regards,<br/><strong><t t-out="object.company_id.name or ''"/></strong></p>
+
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+
+
+        <!-- Offer Accepted - Login Details Email -->
+        <record id="email_template_offer_accepted" model="mail.template">
+            <field name="name">Applicant: Offer Accepted - Login Credentials</field>
+            <field name="model_id" ref="hr_job_offer_letter.model_hr_applicant"/>
+            <field name="subject">Welcome to {{ object.company_id.name }} - Login Credentials</field>
+            <field name="email_from">{{ user.email_formatted or '' }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="auto_delete" eval="False"/>
+            
+            <field name="body_html" type="html">
+                <table width="600" style="background:#fff; padding:20px; margin:auto; font-family:Arial;">
+                    <tr>
+                        <td style="font-size:14px;">
+                            <p>Dear <t t-out="object.partner_name or object.name or ''"/>,</p>
+                            <p>Thank you for accepting our offer for the position of <strong t-out="object.job_id.name"/>!</p>
+                            <p>We're excited to have you join <strong><t t-out="object.company_id.name or ''"/>.</strong></p>
+                            <br/>
+                            <p>To complete your registration, please use the login credentials below:</p>
+
+                            <table border="0" cellpadding="10" cellspacing="0" width="100%"
+                                   style="margin:20px 0; border:1px solid #ddd; background-color:#f9f9f9;">
+                                <tr>
+                                    <td style="width:40%; font-weight:bold; border-bottom:1px solid #ddd;">Login Email:</td>
+                                    <td style="border-bottom:1px solid #ddd;"><strong t-out="object.email_from or ''"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold;">Password:</td>
+                                    <td><strong t-out="object.partner_phone or object.partner_mobile or ''"/></td>
+                                </tr>
+                            </table>
+
+                          
+                               <!-- <a t-attf-href="#{object.get_base_url()}/web/login?redirect=/mydashboard" -->
+                               <a t-attf-href="#{object.get_base_url()}/web/login?redirect=/mydashboard"
+                                style="background:#017e84; color:white; padding:12px 30px;
+                                        border-radius:5px; text-decoration:none; font-weight:bold;">
+                                    Click Here to Login
+                                </a>
+
+
+                            <p><strong>Note:</strong> If you have already signed in, your password has been reset. 
+                                Please use the updated password to log in again.</p>
+                            <br/>
+                            <p>If you have any questions, feel free to reach out to us.</p>
+                            <br/>
+                            <p>Best regards,<br/><strong><t t-out="object.company_id.name or ''"/></strong></p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+
+        <!-- Offer Rejected - Thank You Email -->
+            <record id="email_template_offer_rejected" model="mail.template">
+                <field name="name">Applicant: Offer Declined Acknowledgement</field>
+                <field name="model_id" ref="hr_job_offer_letter.model_hr_applicant"/>
+                <field name="subject">Thank You for Your Response</field>
+                <field name="email_from">{{ user.email_formatted or '' }}</field>
+                <field name="email_to">{{ object.email_from }}</field>
+
+                <field name="body_html" type="html">
+                   
+                    <p>Dear <t t-out="object.partner_name or object.name"/>,</p>
+
+                    <p>Thank you for your response regarding our offer for the <strong t-out="object.job_id.name"/> position.</p>
+
+                    <p>We respect your decision and appreciate your time.</p>
+
+                    <p>We wish you the very best in your future career journey.</p>
+
+                    <p>Regards,<br/>HR Team<br/><t t-out="object.company_id.name or ''"/></p>
+                 
+                </field>
+            </record>
+    
+    </data>
+</odoo>

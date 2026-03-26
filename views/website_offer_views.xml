@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- <template id="offer_rejection_confirmed" name="Offer Rejection Confirmed">
+        <t t-call="website.layout">
+            <section class="container mt-5 mb-5 text-center">
+                <h2 style="color:#dc3545;">Offer Rejected</h2>
+                <p>
+                    Thank you <t t-esc="applicant.partner_name"/>. 
+                    Your response has been recorded successfully.
+                </p>
+                <p><t t-esc="message"/></p>
+                <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+            </section>
+        </t>
+    </template> -->
+</odoo>
